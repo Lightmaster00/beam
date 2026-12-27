@@ -3,6 +3,7 @@
 
 ## Unreleased
 
+- Safer updates: a download that failed, or an older signed version, is never installed; the temporary files are always removed.
 - New: **an equalizer preset for each app**. In the app's row, choose its preset: it is applied
   while the app plays (the one in front first, when several do), then yours comes back. A preset
   chosen by hand meanwhile is kept.
