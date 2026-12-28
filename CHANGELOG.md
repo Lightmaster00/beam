@@ -1,7 +1,7 @@
 # Changelog
 
 
-## Unreleased
+## 1.4.0
 
 - Safer updates: a download that failed, or an older signed version, is never installed; the temporary files are always removed.
 - New: **an equalizer preset for each app**. In the app's row, choose its preset: it is applied
@@ -9,6 +9,7 @@
   chosen by hand meanwhile is kept.
 - New: **export and import presets** (equalizer menu). Your presets go in a `.reliefpresets` file to
   keep or share; imported ones are checked and added next to yours.
+
 ## 1.3.1
 
 - Menu bar icon redrawn to match the other Lightmaster apps (Declic, Overdrive): one clean wave, same stroke weight and size.
