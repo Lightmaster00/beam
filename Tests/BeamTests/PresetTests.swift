@@ -1,5 +1,5 @@
 import XCTest
-@testable import Relief
+@testable import Beam
 
 final class PresetTests: XCTestCase {
     private let mine = SavedEQ(presetID: "rock", gains: [5, 4, 3, 1, -1, -1, 1, 3, 4, 5], enabled: true)
@@ -46,7 +46,7 @@ final class PresetTests: XCTestCase {
         let back = try PresetFile.decode(PresetFile.encode(presets)) { n += 1; return "id\(n)" }
         XCTAssertEqual(back, [EQPreset(id: "id1", name: "Soirée", gains: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], isCustom: true)])
 
-        let messy = Data(#"{"app":"Relief","version":1,"presets":[{"name":"  Fort  ","gains":[40,-40,0.3,0,0,0,0,0,0,0]},{"name":"","gains":[0,0,0,0,0,0,0,0,0,0]},{"name":"Court","gains":[1,2]}]}"#.utf8)
+        let messy = Data(#"{"app":"Beam","version":1,"presets":[{"name":"  Fort  ","gains":[40,-40,0.3,0,0,0,0,0,0,0]},{"name":"","gains":[0,0,0,0,0,0,0,0,0,0]},{"name":"Court","gains":[1,2]}]}"#.utf8)
         let cleaned = try PresetFile.decode(messy)
         XCTAssertEqual(cleaned.map(\.name), ["Fort"])
         XCTAssertEqual(cleaned.first?.gains.prefix(3), [12, -12, 0.5])

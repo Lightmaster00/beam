@@ -1,6 +1,6 @@
-# Relief — brand guide
+# Beam — brand guide
 
-**Name**: Relief (always written this way).
+**Name**: Beam (always written this way).
 **Tagline**: *Sound in relief.*
 
 ## Icon

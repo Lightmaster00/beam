@@ -4,14 +4,14 @@ import SwiftUI
 
 /// Automatic updates from the project's GitHub Releases.
 ///
-/// - At launch and every 24 h (when enabled), Relief queries
+/// - At launch and every 24 h (when enabled), Beam queries
 /// `api.github.com/repos/<repo>/releases/latest`.
 /// - If the published version is newer, a dialog offers to install it.
 /// - The release's `.zip` is downloaded; the app inside must carry
 /// the same signature as the installed app (otherwise it's rejected), then it replaces
-/// the app in place and Relief relaunches. Nothing opens in Terminal.
+/// the app in place and Beam relaunches. Nothing opens in Terminal.
 ///
-/// The repository comes from the `ReliefGitHubRepo` Info.plist key ("owner/repo").
+/// The repository comes from the `BeamGitHubRepo` Info.plist key ("owner/repo").
 @MainActor
 enum Updater {
     struct Release {
@@ -38,7 +38,7 @@ enum Updater {
     }
 
     static var repository: String? {
-        guard let repo = Bundle.main.object(forInfoDictionaryKey: "ReliefGitHubRepo") as? String,
+        guard let repo = Bundle.main.object(forInfoDictionaryKey: "BeamGitHubRepo") as? String,
               repo.contains("/"), !repo.hasPrefix("$") else { return nil }
         return repo
     }
@@ -60,12 +60,12 @@ enum Updater {
         guard isConfigured else { return }
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 8_000_000_000)
-            if ReliefModel.shared.autoCheckUpdates { await check(userInitiated: false) }
+            if BeamModel.shared.autoCheckUpdates { await check(userInitiated: false) }
         }
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 24 * 3600, repeats: true) { _ in
             Task { @MainActor in
-                if ReliefModel.shared.autoCheckUpdates { await Updater.check(userInitiated: false) }
+                if BeamModel.shared.autoCheckUpdates { await Updater.check(userInitiated: false) }
             }
         }
     }
@@ -89,7 +89,7 @@ enum Updater {
             }
             offer(release)
         } catch {
-            NSLog("Relief update check failed: \(error)")
+            NSLog("Beam update check failed: \(error)")
             if userInitiated { showError(S.updateCheckFailed, error) }
         }
     }
@@ -98,7 +98,7 @@ enum Updater {
         guard let url = URL(string: "https://api.github.com/repos/\(repo)/releases/latest") else { return nil }
         var request = URLRequest(url: url)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        request.setValue("Relief-Updater/\(currentVersion)", forHTTPHeaderField: "User-Agent")
+        request.setValue("Beam-Updater/\(currentVersion)", forHTTPHeaderField: "User-Agent")
         request.timeoutInterval = 20
         let (data, response) = try await URLSession.shared.data(for: request)
         if let http = response as? HTTPURLResponse, http.statusCode == 404 { return nil } // no release yet
@@ -171,7 +171,7 @@ enum Updater {
         progress.show(S.downloadingUpdate)
         do {
             let work = FileManager.default.temporaryDirectory
-                .appendingPathComponent("Relief-update-\(UUID().uuidString)", isDirectory: true)
+                .appendingPathComponent("Beam-update-\(UUID().uuidString)", isDirectory: true)
             try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
             defer { try? FileManager.default.removeItem(at: work) }
 

@@ -1,6 +1,6 @@
 import CoreAudio
 import XCTest
-@testable import Relief
+@testable import Beam
 
 final class BiquadTests: XCTestCase {
     func testPeakingGainAtCentre() {
@@ -223,8 +223,8 @@ final class OutputAndShortcutTests: XCTestCase {
     }
 
     func testOnlyTheMainSwitchHasADefaultShortcut() {
-        XCTAssertNotNil(ShortcutAction.toggleRelief.defaultCombo)
-        for action in ShortcutAction.allCases where action != .toggleRelief {
+        XCTAssertNotNil(ShortcutAction.toggleBeam.defaultCombo)
+        for action in ShortcutAction.allCases where action != .toggleBeam {
             XCTAssertNil(action.defaultCombo, action.rawValue)
         }
     }
@@ -371,8 +371,8 @@ final class SpeakerEnhancementTests: XCTestCase {
         let quiet = process(p, signal: tone)
         let flat = process(DSPParameters(), signal: tone)
         XCTAssertGreaterThan(energy(quiet.l, 60), energy(flat.l, 60) * 3)
-        XCTAssertEqual(ReliefModel.attenuation(forVolume: 1), 0, accuracy: 0.01)
-        XCTAssertEqual(ReliefModel.attenuation(forVolume: 0), 40, accuracy: 0.01)
+        XCTAssertEqual(BeamModel.attenuation(forVolume: 1), 0, accuracy: 0.01)
+        XCTAssertEqual(BeamModel.attenuation(forVolume: 0), 40, accuracy: 0.01)
     }
 
     /// The crosstalk canceller is a feedback loop: on loud noise, for a long time, it stays bounded and widens the image.

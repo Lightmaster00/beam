@@ -295,7 +295,7 @@ final class AudioEngine: ObservableObject {
     }
 
     /// After a refusal, the permission can be granted in System Settings at any time:
-    /// called when the panel opens, so Relief starts as soon as it's allowed.
+    /// called when the panel opens, so Beam starts as soon as it's allowed.
     func recheckPermission() {
         guard wanted, state == .needsPermission, AudioPermission.status == .authorized else { return }
         build()
@@ -369,7 +369,7 @@ final class AudioEngine: ObservableObject {
             watch(graph.outputDevice)
         } catch {
             teardown()
-            NSLog("Relief: could not start the audio engine: \(error.localizedDescription)")
+            NSLog("Beam: could not start the audio engine: \(error.localizedDescription)")
             failures += 1
             state = .failed(error.localizedDescription)
             // Devices are often busy for a moment after a change: try again a few times.
@@ -388,7 +388,7 @@ final class AudioEngine: ObservableObject {
         let groups = currentGroups()
         let graph = AudioGraph(outputDevice: output, appKeys: groups.map(\.key), appObjects: groups.map(\.objects))
 
-        // Our own process must be excluded, otherwise Relief would capture its own output
+        // Our own process must be excluded, otherwise Beam would capture its own output
         // and feed it back endlessly: never start without it.
         guard let me = AudioObjectID.processObject(for: getpid()) else {
             throw CoreAudioError(what: S.cannotCaptureAudio, status: 0)
@@ -399,7 +399,7 @@ final class AudioEngine: ObservableObject {
         var tapUIDs: [String] = []
         func makeTap(_ description: CATapDescription) throws {
             description.uuid = UUID()
-            description.name = "Relief"
+            description.name = "Beam"
             description.muteBehavior = .mutedWhenTapped
             var tap = AudioObjectID.unknown
             try check(AudioHardwareCreateProcessTap(description, &tap), S.cannotCaptureAudio)
@@ -420,7 +420,7 @@ final class AudioEngine: ObservableObject {
             }
 
             let description: [String: Any] = [
-                kAudioAggregateDeviceNameKey: "Relief",
+                kAudioAggregateDeviceNameKey: "Beam",
                 kAudioAggregateDeviceUIDKey: "com.lightmaster.relief.aggregate.\(UUID().uuidString)",
                 kAudioAggregateDeviceMainSubDeviceKey: outputUID,
                 kAudioAggregateDeviceIsPrivateKey: true,
@@ -481,7 +481,7 @@ final class AudioEngine: ObservableObject {
         }
     }
 
-    /// Whether an app other than Relief is playing sound right now.
+    /// Whether an app other than Beam is playing sound right now.
     private func othersPlaying() -> Bool {
         let me = getpid()
         return AudioObjectID.processObjects().contains { object in

@@ -1,4 +1,4 @@
-# dmgbuild settings for the Relief installer window:
+# dmgbuild settings for the Beam installer window:
 # the app icon, large, on the left; the Applications folder on the right.
 # Used by `./build.sh dmg` (pip install dmgbuild).
 import os

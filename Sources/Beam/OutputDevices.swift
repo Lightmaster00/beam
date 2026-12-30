@@ -65,7 +65,7 @@ final class OutputDevices: ObservableObject {
         devices = AudioObjectID.allDevices().compactMap { id -> OutputDevice? in
             guard id.outputChannelCount > 0, !id.isHidden else { return nil }
             let uid = id.deviceUID
-            // Relief's own private devices are never offered.
+            // Beam's own private devices are never offered.
             guard !uid.isEmpty, !uid.hasPrefix("com.lightmaster.relief.") else { return nil }
             return OutputDevice(id: id, uid: uid, name: id.name, transport: id.transportType)
         }
@@ -87,7 +87,7 @@ final class OutputDevices: ObservableObject {
                                                  mScope: kAudioObjectPropertyScopeGlobal,
                                                  mElement: kAudioObjectPropertyElementMain)
         let status = AudioObjectSetPropertyData(.system, &address, 0, nil, UInt32(MemoryLayout<AudioDeviceID>.size), &id)
-        if status != noErr { NSLog("Relief: could not select output \(device.name) (\(status))") }
+        if status != noErr { NSLog("Beam: could not select output \(device.name) (\(status))") }
         refresh()
     }
 

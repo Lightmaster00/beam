@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "Relief",
+    name: "Beam",
     platforms: [.macOS("14.4")],
     targets: [
         .executableTarget(
-            name: "Relief",
-            path: "Sources/Relief",
+            name: "Beam",
+            path: "Sources/Beam",
             linkerSettings: [
                 .linkedFramework("CoreAudio"),
                 .linkedFramework("AudioToolbox"),
@@ -15,9 +15,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "ReliefTests",
-            dependencies: ["Relief"],
-            path: "Tests/ReliefTests"
+            name: "BeamTests",
+            dependencies: ["Beam"],
+            path: "Tests/BeamTests"
         ),
     ]
 )

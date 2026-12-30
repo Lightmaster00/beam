@@ -1,6 +1,6 @@
 import CoreAudio
 import XCTest
-@testable import Relief
+@testable import Beam
 
 /// Feeds fake Core Audio buffer lists to the render callback, the way the HAL does.
 final class RenderTests: XCTestCase {

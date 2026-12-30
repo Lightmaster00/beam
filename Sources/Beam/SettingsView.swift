@@ -9,7 +9,7 @@ final class SettingsWindow {
 
     func show() {
         if window == nil {
-            let controller = NSHostingController(rootView: SettingsView(model: ReliefModel.shared))
+            let controller = NSHostingController(rootView: SettingsView(model: BeamModel.shared))
             let w = NSWindow(contentViewController: controller)
             w.title = S.settings
             w.styleMask = [.titled, .closable, .miniaturizable]
@@ -23,7 +23,7 @@ final class SettingsWindow {
 }
 
 struct SettingsView: View {
-    @ObservedObject var model: ReliefModel
+    @ObservedObject var model: BeamModel
 
     var body: some View {
         TabView {
@@ -42,7 +42,7 @@ struct SettingsView: View {
 }
 
 private struct GeneralSettings: View {
-    @ObservedObject var model: ReliefModel
+    @ObservedObject var model: BeamModel
     @State private var confirmReset = false
 
     var body: some View {
@@ -104,7 +104,7 @@ private struct ShortcutSettings: View {
 }
 
 private struct UpdateSettings: View {
-    @ObservedObject var model: ReliefModel
+    @ObservedObject var model: BeamModel
 
     var body: some View {
         Form {
@@ -117,7 +117,7 @@ private struct UpdateSettings: View {
                 }
             }
             Section {
-                Link(S.releaseNotes, destination: URL(string: "https://github.com/Lightmaster00/relief/releases")!)
+                Link(S.releaseNotes, destination: URL(string: "https://github.com/Lightmaster00/beam/releases")!)
             }
         }
         .formStyle(.grouped)
@@ -128,14 +128,14 @@ private struct AboutSettings: View {
     var body: some View {
         VStack(spacing: 10) {
             AppIconView(size: 96)
-            Text("Relief").font(.system(size: 22, weight: .semibold))
+            Text("Beam").font(.system(size: 22, weight: .semibold))
             Text(S.tagline).foregroundStyle(.secondary)
             Text(S.versionLabel(Updater.currentVersion)).font(.callout).foregroundStyle(.secondary)
             Text(S.aboutCredits).font(.callout).foregroundStyle(.secondary)
             HStack(spacing: 16) {
-                Link(S.website, destination: URL(string: "https://lightmaster00.github.io/relief/")!)
-                Link("GitHub", destination: URL(string: "https://github.com/Lightmaster00/relief")!)
-                Link(S.reportIssue, destination: URL(string: "https://github.com/Lightmaster00/relief/issues")!)
+                Link(S.website, destination: URL(string: "https://lightmaster00.github.io/beam/")!)
+                Link("GitHub", destination: URL(string: "https://github.com/Lightmaster00/beam")!)
+                Link(S.reportIssue, destination: URL(string: "https://github.com/Lightmaster00/beam/issues")!)
             }
             .padding(.top, 4)
         }

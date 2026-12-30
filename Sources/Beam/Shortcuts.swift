@@ -5,13 +5,13 @@ import SwiftUI
 
 /// Actions available through a global shortcut.
 enum ShortcutAction: String, CaseIterable, Identifiable {
-    case toggleRelief, showPanel, toggleEqualizer, nextPreset, toggleOutputMode, toggleNightMode, boostUp, boostDown
+    case toggleBeam, showPanel, toggleEqualizer, nextPreset, toggleOutputMode, toggleNightMode, boostUp, boostDown
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
-        case .toggleRelief: return S.shortcutToggleRelief
+        case .toggleBeam: return S.shortcutToggleBeam
         case .showPanel: return S.shortcutShowPanel
         case .toggleEqualizer: return S.shortcutToggleEqualizer
         case .nextPreset: return S.shortcutNextPreset
@@ -24,7 +24,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
 
     var symbol: String {
         switch self {
-        case .toggleRelief: return "power"
+        case .toggleBeam: return "power"
         case .showPanel: return "menubar.rectangle"
         case .toggleEqualizer: return "slider.vertical.3"
         case .nextPreset: return "forward.end"
@@ -38,7 +38,7 @@ enum ShortcutAction: String, CaseIterable, Identifiable {
     /// Only the main switch has a default shortcut: the others are left free to avoid conflicts.
     var defaultCombo: KeyCombo? {
         switch self {
-        case .toggleRelief: return KeyCombo(keyCode: kVK_ANSI_R, modifiers: controlKey | optionKey | cmdKey)
+        case .toggleBeam: return KeyCombo(keyCode: kVK_ANSI_R, modifiers: controlKey | optionKey | cmdKey)
         default: return nil
         }
     }
@@ -118,8 +118,8 @@ enum KeyNames {
 /// Shortcut storage: missing = default value, empty string = no shortcut.
 @MainActor
 enum ShortcutStore {
-    static let didChange = Notification.Name("ReliefShortcutsDidChange")
-    static let recordingDidChange = Notification.Name("ReliefShortcutRecording")
+    static let didChange = Notification.Name("BeamShortcutsDidChange")
+    static let recordingDidChange = Notification.Name("BeamShortcutRecording")
 
     private static func key(_ action: ShortcutAction) -> String { "shortcut.\(action.rawValue)" }
 
