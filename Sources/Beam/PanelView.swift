@@ -16,7 +16,7 @@ enum PanelTab: String, CaseIterable, Identifiable {
 
 /// The window that opens from the menu bar.
 struct PanelView: View {
-    @ObservedObject var model: ReliefModel
+    @ObservedObject var model: BeamModel
     @State private var tab: PanelTab = .sound
 
     var body: some View {
@@ -67,7 +67,7 @@ struct PanelView: View {
         HStack(spacing: 10) {
             AppIconView(size: 30)
             VStack(alignment: .leading, spacing: 1) {
-                Text("Relief").font(.system(size: 15, weight: .semibold))
+                Text("Beam").font(.system(size: 15, weight: .semibold))
                 Text(S.tagline).font(.system(size: 11)).foregroundStyle(.secondary)
             }
             Spacer()
@@ -119,7 +119,7 @@ struct PanelView: View {
                                                       set: { model.launchAtLogin = $0 }))
                 Divider()
                 Button(S.website) {
-                    if let url = URL(string: "https://lightmaster00.github.io/relief/") { NSWorkspace.shared.open(url) }
+                    if let url = URL(string: "https://lightmaster00.github.io/beam/") { NSWorkspace.shared.open(url) }
                 }
                 Button(S.about) { AppDelegate.showAbout() }
             } label: {
@@ -158,7 +158,7 @@ private struct StatusLine: View {
 // MARK: - Sound
 
 private struct SoundTab: View {
-    @ObservedObject var model: ReliefModel
+    @ObservedObject var model: BeamModel
 
     var body: some View {
         VStack(spacing: 14) {
@@ -230,7 +230,7 @@ private struct SoundTab: View {
 
 /// The headphone model in use, corrected to a neutral sound.
 private struct HeadphoneRow: View {
-    @ObservedObject var model: ReliefModel
+    @ObservedObject var model: BeamModel
     @State private var picking = false
 
     var body: some View {
@@ -258,7 +258,7 @@ private struct HeadphoneRow: View {
 }
 
 private struct HeadphonePicker: View {
-    @ObservedObject var model: ReliefModel
+    @ObservedObject var model: BeamModel
     @Binding var isPresented: Bool
     @State private var query = ""
 
@@ -404,7 +404,7 @@ struct LabeledSlider: View {
 // MARK: - Equalizer
 
 private struct EqualizerTab: View {
-    @ObservedObject var model: ReliefModel
+    @ObservedObject var model: BeamModel
     @State private var naming = false
     @State private var newName = ""
 
@@ -599,7 +599,7 @@ struct EQCurve: View {
 // MARK: - Apps
 
 private struct AppsTab: View {
-    @ObservedObject var model: ReliefModel
+    @ObservedObject var model: BeamModel
 
     var body: some View {
         let apps = model.visibleApps
@@ -631,7 +631,7 @@ private struct AppsTab: View {
 }
 
 private struct AppRow: View {
-    @ObservedObject var model: ReliefModel
+    @ObservedObject var model: BeamModel
     let app: AudioApp
 
     var body: some View {
@@ -687,7 +687,7 @@ private struct AppRow: View {
 
 /// The equalizer preset an app gets while it plays.
 private struct AppPresetMenu: View {
-    @ObservedObject var model: ReliefModel
+    @ObservedObject var model: BeamModel
     let app: AudioApp
 
     var body: some View {

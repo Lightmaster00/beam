@@ -1,6 +1,6 @@
 name: Release
 
-# Publishes Relief.dmg (downloads) and Relief.zip (in-app updates) on the Releases page
+# Publishes Beam.dmg (downloads) and Beam.zip (in-app updates) on the Releases page
 # whenever the version in Resources/Info.plist has no release yet.
 # To publish a new version: change CFBundleShortVersionString in Resources/Info.plist and push.
 
@@ -46,7 +46,7 @@ jobs:
           fi
 
   release:
-    name: Build and publish Relief ${{ needs.check.outputs.version }}
+    name: Build and publish Beam ${{ needs.check.outputs.version }}
     needs: check
     if: needs.check.outputs.publish == 'true'
     runs-on: macos-15
@@ -86,9 +86,9 @@ jobs:
         run: |
           pip3 install --break-system-packages dmgbuild || pip3 install dmgbuild
           SIGN_ID="Relief Signing" RELEASE=1 GITHUB_REPO="$GITHUB_REPOSITORY" ./build.sh dmg
-          codesign --verify --deep --strict "build/Relief.app"
-          codesign -dr - "build/Relief.app" 2>&1 | grep -q "certificate leaf" || { echo "::error::Not signed with the certificate"; exit 1; }
-          ditto -c -k --keepParent "build/Relief.app" "build/Relief.zip"
+          codesign --verify --deep --strict "build/Beam.app"
+          codesign -dr - "build/Beam.app" 2>&1 | grep -q "certificate leaf" || { echo "::error::Not signed with the certificate"; exit 1; }
+          ditto -c -k --keepParent "build/Beam.app" "build/Beam.zip"
 
       - name: Publish the release
         env:
@@ -96,10 +96,10 @@ jobs:
         run: |
           # The notes are this version's section of CHANGELOG.md, which the update window shows.
           awk -v v="## $VERSION" '$0==v{on=1;next} /^## /{if(on)exit} on' CHANGELOG.md > notes.md
-          [ -s notes.md ] || echo "Relief $VERSION" > notes.md
-          gh release create "v$VERSION" build/Relief.dmg build/Relief.zip \
+          [ -s notes.md ] || echo "Beam $VERSION" > notes.md
+          gh release create "v$VERSION" build/Beam.dmg build/Beam.zip \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Relief $VERSION" --notes-file notes.md
+            --title "Beam $VERSION" --notes-file notes.md
 
       - name: Clean up the keychain
         if: always()

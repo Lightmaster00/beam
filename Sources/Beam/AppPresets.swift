@@ -47,11 +47,13 @@ struct AppPresetSwitcher {
     }
 }
 
-/// Presets shared as a file: `.reliefpresets`, JSON.
+/// Presets shared as a file: `.beampresets`, JSON.
 enum PresetFile {
-    static let fileExtension = "reliefpresets"
+    static let fileExtension = "beampresets"
+    /// Files exported when the app was called Relief.
+    static let formerExtension = "reliefpresets"
     private struct Content: Codable {
-        var app = "Relief"
+        var app = "Beam"
         var version = 1
         var presets: [Entry]
     }

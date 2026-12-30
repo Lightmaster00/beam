@@ -24,7 +24,7 @@ final class HotKeyCenter {
         let status = RegisterEventHotKey(UInt32(keyCode), UInt32(modifiers), hotKeyID,
                                          GetApplicationEventTarget(), 0, &ref)
         guard status == noErr, let ref else {
-            NSLog("Relief: could not register shortcut \(keyCode) (\(status))")
+            NSLog("Beam: could not register shortcut \(keyCode) (\(status))")
             return nil
         }
         handlers[id] = handler

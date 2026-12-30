@@ -1,11 +1,11 @@
 #!/bin/bash
-# Builds Relief.
+# Builds Beam.
 #
-#   ./build.sh           build "build/Relief.app"
+#   ./build.sh           build "build/Beam.app"
 #   ./build.sh run       build, then launch the app
 #   ./build.sh install   build, install to /Applications and relaunch (recommended)
 #   ./build.sh test      run the automated tests
-#   ./build.sh dmg       build, then create "build/Relief.dmg"
+#   ./build.sh dmg       build, then create "build/Beam.dmg"
 #   ./build.sh setup-signing   one time only: create the signing certificate and give it to
 #                              GitHub, so GitHub can publish signed releases by itself
 #
@@ -24,8 +24,8 @@ cd "$(dirname "$0")"
 IDENTITY="Relief Signing"
 KEYCHAIN="$HOME/Library/Keychains/login.keychain-db"
 OPENSSL=/usr/bin/openssl
-APP="build/Relief.app"
-INSTALLED="/Applications/Relief.app"
+APP="build/Beam.app"
+INSTALLED="/Applications/Beam.app"
 BUNDLE_ID="com.lightmaster.relief"
 
 if [[ "${1:-}" == "test" ]]; then
@@ -108,7 +108,7 @@ CNF
 }
 
 make_dmg() {
-    local dmg="build/Relief.dmg"
+    local dmg="build/Beam.dmg"
     rm -f "$dmg"
     if python3 -c "import dmgbuild" 2>/dev/null; then
         # Installer window: large app icon on the left, Applications folder on the right.
@@ -116,14 +116,14 @@ make_dmg() {
         tiffutil -cathidpicheck Branding/dmg-background.png Branding/dmg-background@2x.png \
             -out "$background" >/dev/null 2>&1 || background="Branding/dmg-background.png"
         python3 -m dmgbuild -s Branding/dmg-settings.py -D app="$APP" -D background="$background" \
-            -D icon=Resources/AppIcon.icns "Relief" "$dmg" >/dev/null
+            -D icon=Resources/AppIcon.icns "Beam" "$dmg" >/dev/null
     else
         echo "ℹ️  dmgbuild not found (pip3 install dmgbuild): creating a plain DMG."
         local stage
         stage=$(mktemp -d)
         cp -R "$APP" "$stage/"
         ln -s /Applications "$stage/Applications"
-        hdiutil create -volname "Relief" -srcfolder "$stage" -ov -format UDZO -quiet "$dmg"
+        hdiutil create -volname "Beam" -srcfolder "$stage" -ov -format UDZO -quiet "$dmg"
         rm -rf "$stage"
     fi
     # Only a Developer ID signature helps Gatekeeper; a self-signed one on the DMG would not.
@@ -139,19 +139,19 @@ swift build -c release
 # 2. Assemble the app bundle
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp .build/release/Relief "$APP/Contents/MacOS/Relief"
+cp .build/release/Beam "$APP/Contents/MacOS/Beam"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp Resources/headphones.eq "$APP/Contents/Resources/headphones.eq"
 cp Resources/AutoEq-LICENSE.txt "$APP/Contents/Resources/AutoEq-LICENSE.txt"
 # Source folder (diagnostic logs in development builds).
 if [[ -z "${RELEASE:-}" ]]; then
-    /usr/libexec/PlistBuddy -c "Add :ReliefSourceDir string $PWD" "$APP/Contents/Info.plist"
+    /usr/libexec/PlistBuddy -c "Add :BeamSourceDir string $PWD" "$APP/Contents/Info.plist"
 fi
 # Public GitHub repository used for automatic updates ("owner/repo").
 GITHUB_REPO="${GITHUB_REPO:-$(cat .github-repo 2>/dev/null | tr -d '[:space:]' || true)}"
 if [[ -n "$GITHUB_REPO" ]]; then
-    /usr/libexec/PlistBuddy -c "Add :ReliefGitHubRepo string $GITHUB_REPO" "$APP/Contents/Info.plist"
+    /usr/libexec/PlistBuddy -c "Add :BeamGitHubRepo string $GITHUB_REPO" "$APP/Contents/Info.plist"
 fi
 
 # 3. Stable signature
@@ -174,12 +174,12 @@ echo "✅ $APP ready (signed with: $SIGN_ID)"
 # 4. Launch / install / package
 case "${1:-}" in
     run)
-        pkill -x Relief 2>/dev/null || true
+        pkill -x Beam 2>/dev/null || true
         sleep 0.4
         open "$APP"
         ;;
     install)
-        pkill -x Relief 2>/dev/null || true
+        pkill -x Beam 2>/dev/null || true
         sleep 0.4
         rm -rf "$INSTALLED"
         ditto "$APP" "$INSTALLED"

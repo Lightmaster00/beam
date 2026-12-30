@@ -28,19 +28,19 @@ func tr(_ en: String, _ fr: String, _ es: String, _ de: String, _ ja: String) ->
 enum S {
     // MARK: Panel
     static var tagline: String { tr("Sound in relief", "Le son en relief", "Sonido en relieve", "Klang mit Tiefe", "立体的なサウンド") }
-    static var turnOn: String { tr("Turn Relief on", "Activer Relief", "Activar Relief", "Relief einschalten", "Relief をオン") }
-    static var turnOff: String { tr("Turn Relief off", "Désactiver Relief", "Desactivar Relief", "Relief ausschalten", "Relief をオフ") }
+    static var turnOn: String { tr("Turn Beam on", "Activer Beam", "Activar Beam", "Beam einschalten", "Beam をオン") }
+    static var turnOff: String { tr("Turn Beam off", "Désactiver Beam", "Desactivar Beam", "Beam ausschalten", "Beam をオフ") }
     static var tabSound: String { tr("Sound", "Son", "Sonido", "Klang", "サウンド") }
     static var tabEqualizer: String { tr("Equalizer", "Égaliseur", "Ecualizador", "Equalizer", "イコライザ") }
     static var tabApps: String { tr("Apps", "Apps", "Apps", "Apps", "アプリ") }
-    static var statusOff: String { tr("Relief is off: your Mac plays its normal sound.", "Relief est désactivé : ton Mac joue son son normal.", "Relief está desactivado: tu Mac suena como siempre.", "Relief ist aus: Dein Mac klingt wie gewohnt.", "Relief はオフです。通常のサウンドで再生されます。") }
+    static var statusOff: String { tr("Beam is off: your Mac plays its normal sound.", "Beam est désactivé : ton Mac joue son son normal.", "Beam está desactivado: tu Mac suena como siempre.", "Beam ist aus: Dein Mac klingt wie gewohnt.", "Beam はオフです。通常のサウンドで再生されます。") }
     static func playingOn(_ device: String) -> String {
         let d = device.isEmpty ? tr("the current output", "la sortie actuelle", "la salida actual", "der aktuellen Ausgabe", "現在の出力") : device
         return tr("Playing on \(d)", "Lecture sur \(d)", "Reproduciendo en \(d)", "Wiedergabe über \(d)", "\(d) で再生中")
     }
-    static var permissionNeeded: String { tr("Relief needs the System Audio Recording permission to process your sound.", "Relief a besoin de l'autorisation « Enregistrement audio du système » pour traiter le son.", "Relief necesita el permiso de grabación de audio del sistema para procesar el sonido.", "Relief braucht die Berechtigung „Systemaudioaufnahme“, um den Klang zu bearbeiten.", "サウンドを処理するには「システムオーディオ録音」の許可が必要です。") }
+    static var permissionNeeded: String { tr("Beam needs the System Audio Recording permission to process your sound.", "Beam a besoin de l'autorisation « Enregistrement audio du système » pour traiter le son.", "Beam necesita el permiso de grabación de audio del sistema para procesar el sonido.", "Beam braucht die Berechtigung „Systemaudioaufnahme“, um den Klang zu bearbeiten.", "サウンドを処理するには「システムオーディオ録音」の許可が必要です。") }
     static var openPrivacySettings: String { tr("Open Privacy Settings…", "Ouvrir les réglages de confidentialité…", "Abrir ajustes de privacidad…", "Datenschutz-Einstellungen öffnen …", "プライバシー設定を開く…") }
-    static var statusStandby: String { tr("Standby: nothing is playing. Relief wakes up as soon as a sound plays.", "En veille : aucun son en cours. Relief se réveille dès qu'un son est joué.", "En reposo: no suena nada. Relief se activa en cuanto suena algo.", "Standby: Nichts wird abgespielt. Relief wacht auf, sobald Ton erklingt.", "スタンバイ中: 音が再生されるとすぐに再開します。") }
+    static var statusStandby: String { tr("Standby: nothing is playing. Beam wakes up as soon as a sound plays.", "En veille : aucun son en cours. Beam se réveille dès qu'un son est joué.", "En reposo: no suena nada. Beam se activa en cuanto suena algo.", "Standby: Nichts wird abgespielt. Beam wacht auf, sobald Ton erklingt.", "スタンバイ中: 音が再生されるとすぐに再開します。") }
     static var autoStandby: String { tr("Standby When Nothing Plays", "Veille quand rien ne joue", "Reposo cuando no suena nada", "Standby, wenn nichts spielt", "再生がないときはスタンバイ") }
     static var tryAgain: String { tr("Try Again", "Réessayer", "Reintentar", "Erneut versuchen", "再試行") }
     static var off: String { tr("Off", "Désactivé", "Desactivado", "Aus", "オフ") }
@@ -74,7 +74,7 @@ enum S {
     static var virtualBass: String { tr("Virtual Bass", "Basses virtuelles", "Graves virtuales", "Virtueller Bass", "バーチャルベース") }
     static var virtualBassHelp: String { tr("Makes small speakers sound fuller: the ear hears bass they can't play, through its harmonics.", "Donne du corps aux petits haut-parleurs : l'oreille entend des basses qu'ils ne peuvent pas jouer, grâce à leurs harmoniques.", "Da cuerpo a los altavoces pequeños: el oído oye graves que no pueden reproducir, gracias a sus armónicos.", "Gibt kleinen Lautsprechern mehr Fülle: Das Ohr hört Bässe, die sie nicht spielen können, über deren Obertöne.", "小型スピーカーに厚みを：再生できない低音を倍音で感じさせます。") }
     static var loudness: String { tr("Low-Volume Boost", "Correction à bas volume", "Corrección a bajo volumen", "Leise-Ausgleich", "小音量補正") }
-    static var loudnessHelp: String { tr("At low volume the ear loses bass and treble: Relief adds them back, more as you turn the volume down.", "À bas volume, l'oreille perd les basses et les aigus : Relief les rend, d'autant plus que le volume est bas.", "A bajo volumen el oído pierde graves y agudos: Relief los devuelve, más cuanto más bajo es el volumen.", "Bei geringer Lautstärke hört das Ohr weniger Bass und Höhen: Relief gleicht das aus, je leiser, desto mehr.", "小音量では低音と高音が聞こえにくくなります。音量が小さいほど補正します。") }
+    static var loudnessHelp: String { tr("At low volume the ear loses bass and treble: Beam adds them back, more as you turn the volume down.", "À bas volume, l'oreille perd les basses et les aigus : Beam les rend, d'autant plus que le volume est bas.", "A bajo volumen el oído pierde graves y agudos: Beam los devuelve, más cuanto más bajo es el volumen.", "Bei geringer Lautstärke hört das Ohr weniger Bass und Höhen: Beam gleicht das aus, je leiser, desto mehr.", "小音量では低音と高音が聞こえにくくなります。音量が小さいほど補正します。") }
     static var headphoneModel: String { tr("Headphone model", "Modèle de casque", "Modelo de auriculares", "Kopfhörermodell", "ヘッドホンの機種") }
     static var noCorrection: String { tr("None", "Aucun", "Ninguno", "Keines", "なし") }
     static var searchHeadphones: String { tr("Search 6,000 models…", "Rechercher parmi 6 000 modèles…", "Buscar entre 6000 modelos…", "6000 Modelle durchsuchen …", "6,000 機種から検索…") }
@@ -114,35 +114,35 @@ enum S {
     static var autoCheckUpdates: String { tr("Check for Updates Automatically", "Rechercher les mises à jour automatiquement", "Buscar actualizaciones automáticamente", "Automatisch nach Updates suchen", "アップデートを自動確認") }
     static var checkForUpdates: String { tr("Check for Updates…", "Rechercher les mises à jour…", "Buscar actualizaciones…", "Nach Updates suchen …", "アップデートを確認…") }
     static var resetSound: String { tr("Reset All Sound Settings", "Réinitialiser tous les réglages du son", "Restablecer los ajustes de sonido", "Alle Klangeinstellungen zurücksetzen", "サウンド設定をすべてリセット") }
-    static var website: String { tr("Relief Website", "Site de Relief", "Sitio web de Relief", "Relief-Website", "Relief のウェブサイト") }
-    static var about: String { tr("About Relief", "À propos de Relief", "Acerca de Relief", "Über Relief", "Relief について") }
+    static var website: String { tr("Beam Website", "Site de Beam", "Sitio web de Beam", "Beam-Website", "Beam のウェブサイト") }
+    static var about: String { tr("About Beam", "À propos de Beam", "Acerca de Beam", "Über Beam", "Beam について") }
     static var aboutCredits: String { tr("Free and open source (MIT).", "Gratuit et open source (MIT).", "Gratis y de código abierto (MIT).", "Kostenlos und Open Source (MIT).", "無料のオープンソース (MIT)。") }
     static var quit: String { tr("Quit", "Quitter", "Salir", "Beenden", "終了") }
     static var ok: String { "OK" }
 
     // MARK: Errors
     static var noOutputDevice: String { tr("No sound output is available.", "Aucune sortie audio n'est disponible.", "No hay ninguna salida de audio.", "Keine Audioausgabe verfügbar.", "使用できるサウンド出力がありません。") }
-    static var cannotCaptureAudio: String { tr("Relief could not connect to the sound output.", "Relief n'a pas pu se connecter à la sortie audio.", "Relief no pudo conectarse a la salida de audio.", "Relief konnte keine Verbindung zur Audioausgabe herstellen.", "サウンド出力に接続できませんでした。") }
+    static var cannotCaptureAudio: String { tr("Beam could not connect to the sound output.", "Beam n'a pas pu se connecter à la sortie audio.", "Beam no pudo conectarse a la salida de audio.", "Beam konnte keine Verbindung zur Audioausgabe herstellen.", "サウンド出力に接続できませんでした。") }
     static var unsupportedFormat: String { tr("This audio format is not supported.", "Ce format audio n'est pas pris en charge.", "Este formato de audio no es compatible.", "Dieses Audioformat wird nicht unterstützt.", "このオーディオ形式には対応していません。") }
 
     // MARK: Updates
     static var updateFailed: String { tr("Update failed", "La mise à jour a échoué", "Error al actualizar", "Aktualisierung fehlgeschlagen", "アップデートに失敗しました") }
-    static var upToDate: String { tr("Relief is up to date", "Relief est à jour", "Relief está actualizado", "Relief ist aktuell", "Relief は最新です") }
+    static var upToDate: String { tr("Beam is up to date", "Beam est à jour", "Beam está actualizado", "Beam ist aktuell", "Beam は最新です") }
     static func upToDateDetail(_ v: String) -> String { tr("You have the latest version (\(v)).", "Tu as la dernière version (\(v)).", "Tienes la última versión (\(v)).", "Du hast die neueste Version (\(v)).", "最新バージョン (\(v)) です。") }
-    static func updateAvailable(_ v: String) -> String { tr("Relief \(v) is available", "Relief \(v) est disponible", "Relief \(v) está disponible", "Relief \(v) ist verfügbar", "Relief \(v) が利用可能です") }
-    static func updateAvailableDetail(current: String) -> String { tr("You have version \(current). The update installs in a few seconds and Relief restarts.", "Tu as la version \(current). La mise à jour s'installe en quelques secondes, puis Relief redémarre.", "Tienes la versión \(current). La actualización se instala en unos segundos y Relief se reinicia.", "Du hast Version \(current). Das Update wird in Sekunden installiert, dann startet Relief neu.", "現在のバージョンは \(current) です。数秒でインストールされ、Relief が再起動します。") }
+    static func updateAvailable(_ v: String) -> String { tr("Beam \(v) is available", "Beam \(v) est disponible", "Beam \(v) está disponible", "Beam \(v) ist verfügbar", "Beam \(v) が利用可能です") }
+    static func updateAvailableDetail(current: String) -> String { tr("You have version \(current). The update installs in a few seconds and Beam restarts.", "Tu as la version \(current). La mise à jour s'installe en quelques secondes, puis Beam redémarre.", "Tienes la versión \(current). La actualización se instala en unos segundos y Beam se reinicia.", "Du hast Version \(current). Das Update wird in Sekunden installiert, dann startet Beam neu.", "現在のバージョンは \(current) です。数秒でインストールされ、Beam が再起動します。") }
     static var installAndRestart: String { tr("Install and Restart", "Installer et redémarrer", "Instalar y reiniciar", "Installieren und neu starten", "インストールして再起動") }
     static var later: String { tr("Later", "Plus tard", "Más tarde", "Später", "後で") }
     static var skipVersion: String { tr("Skip This Version", "Ignorer cette version", "Omitir esta versión", "Diese Version überspringen", "このバージョンをスキップ") }
     static var downloadingUpdate: String { tr("Downloading the update…", "Téléchargement de la mise à jour…", "Descargando la actualización…", "Update wird geladen …", "アップデートをダウンロード中…") }
     static var installingUpdate: String { tr("Installing…", "Installation…", "Instalando…", "Installation …", "インストール中…") }
-    static var restarting: String { tr("Restarting Relief…", "Redémarrage de Relief…", "Reiniciando Relief…", "Relief startet neu …", "Relief を再起動中…") }
+    static var restarting: String { tr("Restarting Beam…", "Redémarrage de Beam…", "Reiniciando Beam…", "Beam startet neu …", "Beam を再起動中…") }
     static var updateCheckFailed: String { tr("Could not check for updates", "Impossible de vérifier les mises à jour", "No se pudieron buscar actualizaciones", "Updates konnten nicht geprüft werden", "アップデートを確認できませんでした") }
     static var downloadManually: String { tr("Download Manually", "Télécharger manuellement", "Descargar manualmente", "Manuell laden", "手動でダウンロード") }
     static var updateNoAsset: String { tr("The release has no .zip file.", "La version publiée ne contient pas de fichier .zip.", "La versión no contiene un archivo .zip.", "Die Version enthält keine .zip-Datei.", "リリースに .zip ファイルがありません。") }
     static var updateBadArchive: String { tr("The downloaded archive is damaged.", "L'archive téléchargée est endommagée.", "El archivo descargado está dañado.", "Das geladene Archiv ist beschädigt.", "ダウンロードしたアーカイブが破損しています。") }
     static var updateBadSignature: String { tr("The downloaded app is not signed like this one: it was not installed.", "L'app téléchargée n'a pas la même signature que celle-ci : elle n'a pas été installée.", "La app descargada no tiene la misma firma: no se instaló.", "Die geladene App ist anders signiert und wurde nicht installiert.", "ダウンロードしたアプリの署名が一致しないため、インストールしませんでした。") }
-    static func updateCannotReplace(_ folder: String) -> String { tr("Relief cannot write to \(folder).", "Relief ne peut pas écrire dans \(folder).", "Relief no puede escribir en \(folder).", "Relief kann nicht in \(folder) schreiben.", "Relief は \(folder) に書き込めません。") }
+    static func updateCannotReplace(_ folder: String) -> String { tr("Beam cannot write to \(folder).", "Beam ne peut pas écrire dans \(folder).", "Beam no puede escribir en \(folder).", "Beam kann nicht in \(folder) schreiben.", "Beam は \(folder) に書き込めません。") }
 
     // MARK: Settings window
     static var settingsMenu: String { tr("Settings…", "Réglages…", "Ajustes…", "Einstellungen …", "設定…") }
@@ -150,7 +150,7 @@ enum S {
     static var shortcuts: String { tr("Shortcuts", "Raccourcis", "Atajos", "Kurzbefehle", "ショートカット") }
     static var updates: String { tr("Updates", "Mises à jour", "Actualizaciones", "Updates", "アップデート") }
     static var aboutTab: String { tr("About", "À propos", "Acerca de", "Über", "情報") }
-    static var autoStandbyHelp: String { tr("After 20 seconds of silence, Relief releases the output to save battery.", "Après 20 secondes de silence, Relief libère la sortie audio pour économiser la batterie.", "Tras 20 segundos de silencio, Relief libera la salida para ahorrar batería.", "Nach 20 Sekunden Stille gibt Relief die Ausgabe frei, um Akku zu sparen.", "20秒間無音が続くと、バッテリー節約のため出力を解放します。") }
+    static var autoStandbyHelp: String { tr("After 20 seconds of silence, Beam releases the output to save battery.", "Après 20 secondes de silence, Beam libère la sortie audio pour économiser la batterie.", "Tras 20 segundos de silencio, Beam libera la salida para ahorrar batería.", "Nach 20 Sekunden Stille gibt Beam die Ausgabe frei, um Akku zu sparen.", "20秒間無音が続くと、バッテリー節約のため出力を解放します。") }
     static var autoOutputMode: String { tr("Choose Speakers or Headphones automatically", "Choisir Haut-parleurs ou Casque automatiquement", "Elegir altavoces o auriculares automáticamente", "Lautsprecher oder Kopfhörer automatisch wählen", "スピーカー/ヘッドフォンを自動選択") }
     static var autoOutputModeHelp: String { tr("Bluetooth and the headphones jack use the headphones mode. Your choice is remembered for each output.", "Le Bluetooth et la prise casque passent en mode casque. Ton choix est mémorisé pour chaque sortie.", "El Bluetooth y la toma de auriculares usan el modo auriculares. Tu elección se recuerda para cada salida.", "Bluetooth und Kopfhörerbuchse nutzen den Kopfhörermodus. Deine Wahl wird pro Ausgabe gemerkt.", "Bluetooth とヘッドフォン端子ではヘッドフォンモードを使用します。選択は出力ごとに記憶されます。") }
     static var permissions: String { tr("Permissions", "Autorisations", "Permisos", "Berechtigungen", "アクセス許可") }
@@ -171,7 +171,7 @@ enum S {
     static var reportIssue: String { tr("Report a Problem", "Signaler un problème", "Informar de un problema", "Problem melden", "問題を報告") }
 
     // MARK: Shortcuts
-    static var shortcutToggleRelief: String { tr("Turn Relief on or off", "Activer ou désactiver Relief", "Activar o desactivar Relief", "Relief ein- oder ausschalten", "Relief のオン/オフ") }
+    static var shortcutToggleBeam: String { tr("Turn Beam on or off", "Activer ou désactiver Beam", "Activar o desactivar Beam", "Beam ein- oder ausschalten", "Beam のオン/オフ") }
     static var shortcutShowPanel: String { tr("Show the panel", "Afficher le panneau", "Mostrar el panel", "Bedienfeld zeigen", "パネルを表示") }
     static var shortcutToggleEqualizer: String { tr("Turn the equalizer on or off", "Activer ou désactiver l'égaliseur", "Activar o desactivar el ecualizador", "Equalizer ein- oder ausschalten", "イコライザのオン/オフ") }
     static var shortcutNextPreset: String { tr("Next equalizer preset", "Préréglage d'égaliseur suivant", "Siguiente preajuste", "Nächstes Equalizer-Preset", "次のプリセット") }
@@ -179,8 +179,8 @@ enum S {
     static var shortcutToggleNightMode: String { tr("Turn night mode on or off", "Activer ou désactiver le mode nuit", "Activar o desactivar el modo nocturno", "Nachtmodus ein- oder ausschalten", "ナイトモードのオン/オフ") }
     static var shortcutBoostUp: String { tr("Booster up (+2 dB)", "Amplificateur plus fort (+2 dB)", "Subir amplificador (+2 dB)", "Booster lauter (+2 dB)", "ブースターを上げる (+2 dB)") }
     static var shortcutBoostDown: String { tr("Booster down (−2 dB)", "Amplificateur moins fort (−2 dB)", "Bajar amplificador (−2 dB)", "Booster leiser (−2 dB)", "ブースターを下げる (−2 dB)") }
-    static var reliefOn: String { tr("Relief On", "Relief activé", "Relief activado", "Relief an", "Relief オン") }
-    static var reliefOff: String { tr("Relief Off", "Relief désactivé", "Relief desactivado", "Relief aus", "Relief オフ") }
+    static var beamOn: String { tr("Beam On", "Beam activé", "Beam activado", "Beam an", "Beam オン") }
+    static var beamOff: String { tr("Beam Off", "Beam désactivé", "Beam desactivado", "Beam aus", "Beam オフ") }
     static var on: String { tr("On", "Activé", "Activado", "An", "オン") }
 
     // MARK: Output and menus
@@ -189,5 +189,5 @@ enum S {
     static var soundSettings: String { tr("Sound Settings…", "Réglages Son…", "Ajustes de sonido…", "Ton-Einstellungen …", "サウンド設定…") }
     static var systemVolume: String { tr("System volume", "Volume du système", "Volumen del sistema", "Systemlautstärke", "システム音量") }
     static var equalizerEnabled: String { tr("Equalizer On", "Égaliseur activé", "Ecualizador activado", "Equalizer an", "イコライザ オン") }
-    static var quitRelief: String { tr("Quit Relief", "Quitter Relief", "Salir de Relief", "Relief beenden", "Relief を終了") }
+    static var quitBeam: String { tr("Quit Beam", "Quitter Beam", "Salir de Beam", "Beam beenden", "Beam を終了") }
 }

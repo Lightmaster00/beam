@@ -1,5 +1,5 @@
 name: Feature request
-description: An idea to make Relief better
+description: An idea to make Beam better
 labels: [enhancement]
 body:
   - type: textarea
@@ -12,7 +12,7 @@ body:
   - type: textarea
     id: idea
     attributes:
-      label: How could Relief help?
+      label: How could Beam help?
   - type: textarea
     id: alternatives
     attributes:

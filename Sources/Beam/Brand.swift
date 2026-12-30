@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Relief's visual identity. The interface uses the system accent color like every Mac app;
+/// Beam's visual identity. The interface uses the system accent color like every Mac app;
 /// the brand colors only appear in the icon and the equalizer curve.
 enum Brand {
     static let lagoon = Color(red: 0.133, green: 0.827, blue: 0.773)   // #22D3C5
@@ -27,7 +27,7 @@ enum Brand {
             return true
         }
         image.isTemplate = true
-        image.accessibilityDescription = "Relief"
+        image.accessibilityDescription = "Beam"
         return image
     }
 }

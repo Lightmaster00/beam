@@ -3,8 +3,9 @@ import Combine
 import SwiftUI
 
 @main
-struct ReliefMain {
+struct BeamMain {
     static func main() {
+        if FormerName.renameBundle() { return }
         MainActor.assumeIsolated {
             let app = NSApplication.shared
             let delegate = AppDelegate()
@@ -22,12 +23,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private var statusItem: NSStatusItem?
     private let popover = NSPopover()
     private var cancellables: Set<AnyCancellable> = []
-    private var model: ReliefModel { ReliefModel.shared }
+    private var model: BeamModel { BeamModel.shared }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         item.button?.image = Brand.menuBarIcon()
-        item.button?.setAccessibilityLabel("Relief")
+        item.button?.setAccessibilityLabel("Beam")
         item.button?.target = self
         item.button?.action = #selector(togglePopover(_:))
         item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -49,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         model.startIfEnabled()
         Updater.startAutomaticChecks()
 
-        // First launch: show the panel so people see where Relief lives.
+        // First launch: show the panel so people see where Beam lives.
         if !UserDefaults.standard.bool(forKey: PrefKey.launchedBefore) {
             UserDefaults.standard.set(true, forKey: PrefKey.launchedBefore)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
@@ -128,7 +129,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         let settings = NSMenuItem(title: S.settingsMenu, action: #selector(menuSettings), keyEquivalent: ",")
         settings.target = self
         menu.addItem(settings)
-        menu.addItem(NSMenuItem(title: S.quitRelief, action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: S.quitBeam, action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
 
         statusItem?.menu = menu
         statusItem?.button?.performClick(nil)
@@ -157,7 +158,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     static func showAbout() {
         NSApp.activate(ignoringOtherApps: true)
         NSApp.orderFrontStandardAboutPanel(options: [
-            .applicationName: "Relief",
+            .applicationName: "Beam",
             .credits: NSAttributedString(string: S.aboutCredits,
                                          attributes: [.font: NSFont.systemFont(ofSize: 11),
                                                       .foregroundColor: NSColor.secondaryLabelColor]),
@@ -167,7 +168,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
 @MainActor
 func showError(_ title: String, _ error: Error) {
-    NSLog("Relief: \(title): \(error)")
+    NSLog("Beam: \(title): \(error)")
     let alert = NSAlert()
     alert.messageText = title
     alert.informativeText = error.localizedDescription

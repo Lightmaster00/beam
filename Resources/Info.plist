@@ -7,9 +7,9 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Relief</string>
+	<string>Beam</string>
 	<key>CFBundleExecutable</key>
-	<string>Relief</string>
+	<string>Beam</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
@@ -23,13 +23,13 @@
 		<string>ja</string>
 	</array>
 	<key>CFBundleName</key>
-	<string>Relief</string>
+	<string>Beam</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.4.0</string>
+	<string>1.5.0</string>
 	<key>CFBundleVersion</key>
-	<string>10</string>
+	<string>11</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.music</string>
 	<key>LSMinimumSystemVersion</key>
@@ -39,8 +39,8 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 Relief</string>
+	<string>© 2026 Beam</string>
 	<key>NSAudioCaptureUsageDescription</key>
-	<string>Relief processes the sound of your apps (equalizer, 3D surround, volume booster) before it reaches your speakers or headphones. Nothing is recorded or saved.</string>
+	<string>Beam processes the sound of your apps (equalizer, 3D surround, volume booster) before it reaches your speakers or headphones. Nothing is recorded or saved.</string>
 </dict>
 </plist>

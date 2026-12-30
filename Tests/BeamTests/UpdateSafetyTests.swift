@@ -1,5 +1,5 @@
 import XCTest
-@testable import Relief
+@testable import Beam
 
 @MainActor
 final class UpdateSafetyTests: XCTestCase {

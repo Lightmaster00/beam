@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- **Relief is now called Beam.** Same app: your settings and permissions are kept.
+  Presets are now saved as `.beampresets`; `.reliefpresets` files still open.
+  The file in *Applications* renames itself at the first launch.
+
 
 ## 1.4.0
 

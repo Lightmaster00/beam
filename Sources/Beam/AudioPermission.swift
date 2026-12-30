@@ -4,8 +4,8 @@ import Foundation
 /// "System Audio Recording" permission (Settings › Privacy & Security › Screen & System Audio Recording).
 ///
 /// macOS has no public API to read this permission. Without it, a tap delivers silence while
-/// still muting the original sound, so Relief must never start the engine before access is granted.
-/// The TCC framework is queried when it's available; otherwise Relief assumes access and
+/// still muting the original sound, so Beam must never start the engine before access is granted.
+/// The TCC framework is queried when it's available; otherwise Beam assumes access and
 /// relies on the system prompt.
 enum AudioPermission {
     enum Status { case authorized, denied, unknown }

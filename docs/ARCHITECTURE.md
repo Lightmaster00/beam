@@ -1,8 +1,8 @@
-# How Relief is built
+# How Beam is built
 
-Relief is one Swift package (`Package.swift`): an executable target in `Sources/Relief`
-and its tests in `Tests/ReliefTests`. `build.sh` turns the executable into a signed
-`Relief.app` with `Resources/Info.plist`.
+Beam is one Swift package (`Package.swift`): an executable target in `Sources/Beam`
+and its tests in `Tests/BeamTests`. `build.sh` turns the executable into a signed
+`Beam.app` with `Resources/Info.plist`.
 
 ## Source files
 
@@ -37,7 +37,7 @@ interface; screens are checked by hand.
 
 - `.github/workflows/ci.yml`: on every push and pull request, builds the app and runs the tests on a Mac.
 - `.github/workflows/release.yml`: on a push to `main` whose `CFBundleShortVersionString` has no
-  release yet, tests, builds, signs and publishes `Relief.dmg` (downloads) and `Relief.zip`
+  release yet, tests, builds, signs and publishes `Beam.dmg` (downloads) and `Beam.zip`
   (in-app updates). Without the signing secrets it stops with a notice.
 
 ## Updates

@@ -1,14 +1,14 @@
-# Contributing to Relief
+# Contributing to Beam
 
-Thanks for your interest! Relief is a small native macOS app (Swift, macOS 14+), built with
+Thanks for your interest! Beam is a small native macOS app (Swift, macOS 14+), built with
 Swift Package Manager — no Xcode project needed.
 
 ## Build and run
 
 ```sh
-./build.sh install   # build, install /Applications/Relief.app and relaunch
+./build.sh install   # build, install /Applications/Beam.app and relaunch
 ./build.sh test      # run the tests (swift test)
-./build.sh dmg       # build/Relief.dmg
+./build.sh dmg       # build/Beam.dmg
 ```
 
 Permissions the app uses: *System Audio Recording* (process taps); nothing is recorded or saved. Builds are signed with a local certificate created on the

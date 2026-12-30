@@ -22,8 +22,8 @@ enum PrefKey {
 
 /// The app's state: settings, presets, per-app volumes and the audio engine.
 @MainActor
-final class ReliefModel: ObservableObject {
-    static let shared = ReliefModel()
+final class BeamModel: ObservableObject {
+    static let shared = BeamModel()
 
     let engine = AudioEngine()
     let monitor = AppAudioMonitor()
@@ -251,10 +251,10 @@ final class ReliefModel: ObservableObject {
 
     func perform(_ action: ShortcutAction) {
         switch action {
-        case .toggleRelief:
+        case .toggleBeam:
             isOn.toggle()
             HUD.shared.show(symbol: isOn ? "speaker.wave.3.fill" : "speaker.slash.fill",
-                            text: isOn ? S.reliefOn : S.reliefOff)
+                            text: isOn ? S.beamOn : S.beamOff)
         case .showPanel:
             showPanel()
         case .toggleEqualizer:
@@ -370,7 +370,7 @@ final class ReliefModel: ObservableObject {
     func exportPresets() {
         guard !customPresets.isEmpty else { return }
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = "Relief.\(PresetFile.fileExtension)"
+        panel.nameFieldStringValue = "Beam.\(PresetFile.fileExtension)"
         panel.allowedContentTypes = [.init(filenameExtension: PresetFile.fileExtension) ?? .json]
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK, let url = panel.url else { return }
@@ -385,7 +385,7 @@ final class ReliefModel: ObservableObject {
     func importPresets() {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = false
-        panel.allowedContentTypes = [.init(filenameExtension: PresetFile.fileExtension) ?? .json, .json]
+        panel.allowedContentTypes = [PresetFile.fileExtension, PresetFile.formerExtension].compactMap { .init(filenameExtension: $0) } + [.json]
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
@@ -488,7 +488,7 @@ final class ReliefModel: ObservableObject {
             do {
                 if newValue { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
             } catch {
-                NSLog("Relief: launch at login: \(error.localizedDescription)")
+                NSLog("Beam: launch at login: \(error.localizedDescription)")
             }
             objectWillChange.send()
         }
